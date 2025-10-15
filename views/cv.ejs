@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=900px, initial-scale=1.0">
+    <title><%= cv.name ? cv.name + "'s CV" : "Curriculum Vitae" %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #e9ecef;
+            color: #2d3436;
+            line-height: 1.6;
+            width: 900px;
+            margin: 0 auto;
+        }
+        .cv-container {
+            width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            min-height: 800px;
+        }
+        .content-sections {
+            display: flex;
+            flex-direction: row;
+            width: 900px;
+        }
+        .left-section {
+            width: 315px; /* 35% of 900px */
+            background: #1a3c5e;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 12px 0 0 0;
+        }
+        .right-section {
+            width: 585px; /* 65% of 900px */
+            padding: 30px;
+            border-radius: 0 12px 0 0;
+        }
+        .photo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .photo-container img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f1c40f;
+        }
+        .personal-info h2 {
+            font-size: 24px; /* 1.8rem * 16px */
+            color: #ffffff;
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .personal-info p, .social-media p, .education p, .languages p, .skills li {
+            font-size: 14px; /* 0.9rem * 16px */
+            margin: 8px 0;
+        }
+        .social-media a {
+            color: #f1c40f;
+            text-decoration: none;
+        }
+        .social-media a:hover {
+            text-decoration: underline;
+        }
+        .social-media h3, .education h3, .languages h3, .skills h3 {
+            font-size: 18px; /* 1.1rem * 16px */
+            border-bottom: 1px solid #f1c40f;
+            padding-bottom: 5px;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+        .skills ul {
+            list-style: none;
+        }
+        .skills li {
+            position: relative;
+            padding-left: 20px;
+        }
+        .skills li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #f1c40f;
+        }
+        .right-section h2 {
+            font-size: 24px; /* 1.8rem */
+            color: #1a3c5e;
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .right-section .summary p {
+            font-size: 15px; /* 0.95rem * 16px */
+            margin-bottom: 20px;
+        }
+        .right-section .experience h3 {
+            font-size: 19px; /* 1.2rem * 16px */
+            color: #1a3c5e;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+        .right-section .experience .entry {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #f1c40f;
+            font-size: 15px; /* 0.95rem */
+        }
+        .bottom-section {
+            background: #f4f4f9;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+            border-top: 1px solid #dfe6e9;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #f1c40f;
+            color: #1a3c5e;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px; /* 1rem */
+        }
+        .download-btn:hover {
+            background: #d4ac0d;
+        }
+        @media (max-width: 768px) {
+            .cv-container {
+                width: 100%;
+                margin: 20px;
+            }
+            .content-sections {
+                flex-direction: column;
+            }
+            .left-section, .right-section {
+                width: 100%;
+            }
+            .left-section {
+                border-radius: 12px 12px 0 0;
+            }
+            .right-section {
+                border-radius: 0;
+            }
+        }
+        @media print {
+            .bottom-section, .download-btn {
+                display: none; /* Hide bottom section in PDF */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="content-sections">
+            <div class="left-section">
+                <div class="photo-container">
+                    <img src="<%= cv.photo || 'https://via.placeholder.com/120' %>" alt="Profile Photo">
+                </div>
+                <div class="personal-info">
+                    <h2><%= cv.name || 'Your Name' %></h2>
+                    <p><strong>Email:</strong> <%= cv.email || 'Not provided' %></p>
+                    <p><strong>Phone:</strong> <%= cv.phone || 'Not provided' %></p>
+                </div>
+                <div class="social-media">
+                    <h3>Social Media</h3>
+                    <% if (cv.socialMedia.linkedin) { %>
+                        <p><a href="<%= cv.socialMedia.linkedin %>" target="_blank">LinkedIn</a></p>
+                    <% } %>
+                    <% if (cv.socialMedia.github) { %>
+                        <p><a href="<%= cv.socialMedia.github %>" target="_blank">GitHub</a></p>
+                    <% } %>
+                    <% if (cv.socialMedia.twitter) { %>
+                        <p><a href="<%= cv.socialMedia.twitter %>" target="_blank">Twitter</a></p>
+                    <% } %>
+                    <% if (!cv.socialMedia.linkedin && !cv.socialMedia.github && !cv.socialMedia.twitter) { %>
+                        <p>Not provided</p>
+                    <% } %>
+                </div>
+                <div class="education">
+                    <h3>Education</h3>
+                    <% if (cv.education) { %>
+                        <% cv.education.split('\n').forEach(edu => { %>
+                            <p><%= edu %></p>
+                        <% }); %>
+                    <% } else { %>
+                        <p>Not provided</p>
+                    <% } %>
+                </div>
+                <div class="languages">
+                    <h3>Languages</h3>
+                    <% if (cv.languages.length > 0) { %>
+                        <% cv.languages.forEach(lang => { %>
+                            <p><%= lang %></p>
+                        <% }); %>
+                    <% } else { %>
+                        <p>Not provided</p>
+                    <% } %>
+                </div>
+                <div class="skills">
+                    <h3>Skills</h3>
+                    <% if (cv.skills.length > 0) { %>
+                        <ul>
+                            <% cv.skills.forEach(skill => { %>
+                                <li><%= skill %></li>
+                            <% }); %>
+                        </ul>
+                    <% } else { %>
+                        <p>Not provided</p>
+                    <% } %>
+                </div>
+            </div>
+            <div class="right-section">
+                <h2>Professional Summary</h2>
+                <div class="summary">
+                    <p><%= cv.summary || 'Not provided' %></p>
+                </div>
+                <div class="experience">
+                    <h3>Work Experience</h3>
+                    <% if (cv.experience) { %>
+                        <% cv.experience.split('\n').forEach(exp => { %>
+                            <p class="entry"><%= exp %></p>
+                        <% }); %>
+                    <% } else { %>
+                        <p>Not provided</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-section">
+            <a href="/download" class="download-btn">Download as PDF</a>
+        </div>
+    </div>
+</body>
+</html>
